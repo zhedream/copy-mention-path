@@ -1,23 +1,107 @@
 {
-  "name": "copy-path",
-  "displayName": "",
-  "description": "一个用于快速复制文件路径和代码行号的 VSCode 扩展插件。 ",
+  "name": "copy-mention-path",
+  "displayName": "Copy Mention Path - AI Agent Helper",
+  "description": "复制文件路径与行号，专为 AI Agent (Claude Code, Codex, Cursor, Windsurf) 优化的代码引用工具。支持 @mention 格式，让 AI 精准定位代码位置",
   "version": "0.0.1",
+  "publisher": "zhedream",
   "engines": {
     "vscode": "^1.104.0"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Programming Languages",
+    "Snippets"
   ],
-  "activationEvents": [],
+  "keywords": [
+    "AI",
+    "Claude",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "Windsurf",
+    "ChatGPT",
+    "GitHub Copilot",
+    "mention",
+    "path",
+    "copy",
+    "reference",
+    "line number",
+    "code reference",
+    "AI assistant",
+    "AI agent",
+    "code navigation",
+    "file path",
+    "@mention"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "copy-path.helloWorld",
-        "title": "Hello World"
+        "command": "copy-mention-path.copyMentionPath",
+        "title": "复制提及路径 (AI Agent)"
       }
-    ]
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "copy-mention-path.copyMentionPath",
+          "group": "9_cutcopypaste",
+          "when": "editorTextFocus"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "copy-mention-path.copyMentionPath",
+          "group": "5_cutcopypaste"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copy Mention Path",
+      "properties": {
+        "copyMentionPath.pathSeparator": {
+          "type": "string",
+          "enum": ["backslash", "slash", "auto"],
+          "default": "auto",
+          "description": "路径分隔符设置：backslash(\\), slash(/), auto(根据系统自动选择)",
+          "enumDescriptions": [
+            "使用反斜杠 (\\)",
+            "使用正斜杠 (/)",
+            "根据操作系统自动选择"
+          ]
+        },
+        "copyMentionPath.prefix": {
+          "type": "string",
+          "enum": ["@", "#", "empty", "custom"],
+          "default": "@",
+          "description": "路径前缀字符设置（AI Agent 推荐使用 @ 符号）",
+          "enumDescriptions": [
+            "使用 @ 符号",
+            "使用 # 符号",
+            "无前缀",
+            "自定义前缀"
+          ]
+        },
+        "copyMentionPath.customPrefix": {
+          "type": "string",
+          "default": "[FILE]",
+          "description": "当前缀设置为 custom 时使用的自定义前缀文本"
+        },
+        "copyMentionPath.basePath": {
+          "type": "string",
+          "enum": ["workspace", "absolute"],
+          "default": "workspace",
+          "description": "基础路径设置",
+          "enumDescriptions": [
+            "使用工作区相对路径",
+            "使用绝对路径"
+          ]
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

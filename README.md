@@ -1,71 +1,123 @@
-# copy-path README
+# Copy Mention Path - AI Agent Helper
 
-This is the README for your extension "copy-path". After writing up a brief description, we recommend including the following sections.
+专为 AI Agent 优化的 VSCode 代码引用扩展，让 AI 助手精准定位你的代码位置。
 
-## Features
+## 为什么需要这个扩展？
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+当你与 AI 编程助手（如 Claude Code、GitHub Copilot、Cursor、Windsurf）协作时，经常需要引用特定的代码位置。这个扩展让你能够：
 
-For example if there is an image subfolder under your extension project workspace:
+- 🎯 **精准定位**：快速复制文件路径和行号，让 AI 准确理解你在讨论哪段代码
+- 🤖 **AI 友好**：采用 `@mention` 格式，被主流 AI 工具广泛支持
+- ⚡ **提高效率**：一键复制，减少手动输入路径的时间
 
-\!\[feature X\]\(images/feature-x.png\)
+## 适用场景
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### 与 AI 对话时
+```
+我: "请帮我优化 @src/utils/api.js#L25-30 这段代码"
+AI: "我看到这是一个 API 请求函数，建议..."
+```
 
-## Requirements
+### Code Review
+```
+"@components/Button.tsx#L15 这行可能有性能问题"
+```
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+### 文档编写
+```
+"具体实现请参考 @src/core/engine.js#L100-120"
+```
 
-## Extension Settings
+## 核心功能
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+### 智能格式化输出
+- `@readme.md#L3-7` - 选中第 3-7 行
+- `@src/index.js#L10` - 定位到第 10 行
+- `@src/index.js` - 仅文件路径（未选中文本时）
 
-For example:
+### 多种触发方式
+- **编辑器右键菜单**：在代码中右键 → "复制提及路径 (AI Agent)"
+- **资源管理器右键**：在文件上右键 → "复制提及路径 (AI Agent)"
+- **命令面板**：`Ctrl+Shift+P` → 输入"复制提及路径"
 
-This extension contributes the following settings:
+## 安装使用
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+### 安装方法
+1. 打开 VSCode
+2. 进入扩展市场（`Ctrl+Shift+X`）
+3. 搜索 "Copy Mention Path" 或 "AI Agent"
+4. 点击安装
 
-## Known Issues
+### 快速使用
+1. 打开代码文件
+2. 选中要引用的代码行
+3. 右键 → "复制提及路径 (AI Agent)"
+4. 粘贴到 AI 对话中
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## 配置选项
 
-## Release Notes
+### 路径分隔符 (`copyMentionPath.pathSeparator`)
+- `auto`（默认）：根据操作系统自动选择
+- `slash`：使用 `/`（Unix 风格）
+- `backslash`：使用 `\`（Windows 风格）
 
-Users appreciate release notes as you update your extension.
+### 前缀字符 (`copyMentionPath.prefix`)
+- `@`（默认）：AI Agent 推荐格式
+- `#`：Markdown 风格
+- `empty`：无前缀
+- `custom`：自定义前缀
 
-### 1.0.0
+### 自定义前缀 (`copyMentionPath.customPrefix`)
+当选择 `custom` 时的自定义前缀文本，默认 `[FILE]`
 
-Initial release of ...
+### 路径类型 (`copyMentionPath.basePath`)
+- `workspace`（默认）：工作区相对路径
+- `absolute`：绝对路径
 
-### 1.0.1
+## 支持的 AI 工具
 
-Fixed issue #.
+- **Claude Code** - Anthropic 的 AI 编程助手
+- **GitHub Copilot** - GitHub 的 AI 代码补全
+- **Cursor** - AI 优先的代码编辑器
+- **Windsurf** - AI 驱动的 IDE
+- **ChatGPT** - OpenAI 的对话 AI
+- **Codex** - OpenAI 的代码生成模型
+- 以及其他支持 @mention 格式的 AI 工具
 
-### 1.1.0
+## 最佳实践
 
-Added features X, Y, and Z.
+### 1. 与 AI 协作时
+- 选中关键代码段，而不是整个文件
+- 使用行号范围（如 `#L10-20`）来提供上下文
+- 在提问前先复制路径，让 AI 了解讨论范围
+
+### 2. 代码审查
+- 复制具体问题行的路径
+- 在评论中使用统一的引用格式
+
+### 3. 文档编写
+- 引用示例代码位置
+- 创建可追踪的代码参考
+
+## 开发者
+
+- **Publisher**: zhedream
+- **Repository**: [GitHub](https://github.com/zhedream/copy-mention-path)
+- **Issues**: [Report Bug](https://github.com/zhedream/copy-mention-path/issues)
+
+## 更新日志
+
+### 0.0.1 - 初始版本
+- ✨ 支持复制文件路径和行号
+- ✨ 支持 @mention 格式
+- ✨ 多种配置选项
+- ✨ 编辑器和资源管理器右键菜单
+- ✨ 为 AI Agent 优化
+
+## 许可证
+
+MIT
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+**提升你的 AI 编程体验，从精准的代码引用开始！**
