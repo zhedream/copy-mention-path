@@ -44,10 +44,10 @@ AI: "我看到这是一个 API 请求函数，建议..."
 ```
 
 ### 多种触发方式
-- **编辑器右键菜单**：在代码中右键 → "复制提及路径"
-- **资源管理器右键**：在文件上右键（支持多选） → "复制提及路径"
-- **标签页右键菜单**：在标签页上右键（支持多选） → "复制提及路径"
-- **命令面板**：`Ctrl+Shift+P` → 输入 "Copy Mention Path" 或 "复制提及路径"
+- **编辑器右键菜单**：在代码中右键 → "Copy Mention Path"
+- **资源管理器右键**：在文件上右键（支持多选） → "Copy Mention Path"
+- **标签页右键菜单**：在标签页上右键（支持多选） → "Copy Mention Path"
+- **命令面板**：`Ctrl+Shift+P` → 输入 "Copy Mention Path"
 
 ## 安装使用
 
@@ -60,7 +60,7 @@ AI: "我看到这是一个 API 请求函数，建议..."
 ### 快速使用
 1. 打开代码文件
 2. 选中要引用的代码行
-3. 右键 → "复制提及路径 (AI Agent)"
+3. 右键 → "Copy Mention Path"
 4. 粘贴到 AI 对话中
 
 ## 配置选项
@@ -82,6 +82,30 @@ AI: "我看到这是一个 API 请求函数，建议..."
 ### 路径类型 (`copyMentionPath.basePath`)
 - `workspace`（默认）：工作区相对路径
 - `absolute`：绝对路径
+
+## 设置快捷键
+
+### 通过命令面板设置
+1. 打开命令面板：`Ctrl+Shift+P`
+2. 搜索："Preferences: Open Keyboard Shortcuts" 或 "键盘快捷方式"
+3. 搜索："Copy Mention Path"
+4. 点击左侧 `+` 号添加快捷键
+5. 推荐快捷键：`Ctrl+Shift+C`
+
+### 通过 keybindings.json 配置
+```json
+{
+  "key": "ctrl+shift+c",
+  "command": "copy-mention-path.copyMentionPath",
+  "when": "editorTextFocus || explorerViewletFocus || !inputFocus"
+}
+```
+
+### When 表达式说明
+- `editorTextFocus`：编辑器有焦点时
+- `explorerViewletFocus`：资源管理器有焦点时
+- `!inputFocus`：非输入框焦点时（避免与输入框复制冲突）
+- 可组合使用：`editorTextFocus && editorHasSelection`（选中文本时）
 
 ## 支持的 AI 工具
 

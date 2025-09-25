@@ -4,8 +4,13 @@
   "description": "复制文件路径与行号，专为 AI Agent (Claude Code, Codex, Cursor, Windsurf) 优化的代码引用工具。支持 @mention 格式，让 AI 精准定位代码位置",
   "version": "0.0.1",
   "publisher": "zhedream",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhedream/copy-mention-path"
+  },
+  "license": "MIT",
   "engines": {
-    "vscode": "^1.104.0"
+    "vscode": "^1.60.0"
   },
   "categories": [
     "Other",
@@ -118,7 +123,7 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.104.0",
+    "@types/vscode": "^1.60.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
     "@typescript-eslint/eslint-plugin": "^8.39.0",
