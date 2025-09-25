@@ -9,36 +9,57 @@ interface CopyMentionPathConfig {
 }
 
 export function activate(context: vscode.ExtensionContext) {
-    const disposable = vscode.commands.registerCommand('copy-mention-path.copyMentionPath', async (uri?: vscode.Uri) => {
+    // 注册主命令，支持单文件和多文件
+    const disposable = vscode.commands.registerCommand(
+        'copy-mention-path.copyMentionPath',
+        async (uri?: vscode.Uri, uris?: vscode.Uri[]) => {
+            try {
+                let targetUris: vscode.Uri[] = [];
 
-        try {
-            let targetUri: vscode.Uri | undefined = uri;
-
-            // 如果没有提供 URI，使用当前活动编辑器的文件
-            if (!targetUri) {
-                const activeEditor = vscode.window.activeTextEditor;
-                if (!activeEditor) {
-                    vscode.window.showInformationMessage('Copy Mention Path: 没有打开的文件');
-                    return;
+                // 处理多选的情况
+                if (uris && uris.length > 0) {
+                    // 资源管理器或标签页多选
+                    targetUris = uris;
+                } else if (uri) {
+                    // 单个文件右键
+                    targetUris = [uri];
+                } else {
+                    // 从编辑器或命令面板调用
+                    const activeEditor = vscode.window.activeTextEditor;
+                    if (!activeEditor) {
+                        vscode.window.showInformationMessage('Copy Mention Path: 没有打开的文件');
+                        return;
+                    }
+                    targetUris = [activeEditor.document.uri];
                 }
-                targetUri = activeEditor.document.uri;
+
+                // 获取配置
+                const config = getConfiguration();
+
+                // 格式化所有路径
+                const formattedPaths: string[] = [];
+                for (const targetUri of targetUris) {
+                    const formattedPath = formatPath(targetUri, config);
+                    formattedPaths.push(formattedPath);
+                }
+
+                // 用换行符连接多个路径
+                const result = formattedPaths.join('\n');
+
+                // 复制到剪贴板
+                await vscode.env.clipboard.writeText(result);
+
+                // 显示提示
+                if (formattedPaths.length === 1) {
+                    vscode.window.showInformationMessage(`📋 已复制提及路径: ${result}`);
+                } else {
+                    vscode.window.showInformationMessage(`📋 已复制 ${formattedPaths.length} 个提及路径`);
+                }
+            } catch (error) {
+                vscode.window.showErrorMessage(`Copy Mention Path: 复制失败 - ${error}`);
             }
-
-            // 获取配置
-            const config = getConfiguration();
-
-            // 格式化路径为 mention 格式
-            const formattedPath = formatPath(targetUri, config);
-
-            // 复制到剪贴板
-            await vscode.env.clipboard.writeText(formattedPath);
-
-            // 显示提示，突出 mention 格式
-            vscode.window.showInformationMessage(`📋 已复制提及路径: ${formattedPath}`);
-        } catch (error) {
-            vscode.window.showErrorMessage(`Copy Mention Path: 复制失败 - ${error}`);
         }
-    });
+    );
 
     context.subscriptions.push(disposable);
 }
@@ -69,7 +90,7 @@ function formatPath(uri: vscode.Uri, config: CopyMentionPathConfig): string {
     const separator = getSeparator(config.pathSeparator);
     filePath = filePath.split(path.sep).join(separator);
 
-    // 获取行号信息（如果在编辑器中有选中）
+    // 获取行号信息（只在当前活动编辑器中有效）
     const lineInfo = getLineInfo(uri);
 
     // 构建最终路径
@@ -130,7 +151,7 @@ function getLineInfo(uri: vscode.Uri): string {
     const startLine = selection.start.line + 1; // VSCode 行号从0开始
     const endLine = selection.end.line + 1;
 
-    // 如果只选中一行
+    // 如果只选中一行（但可能不是整行）
     if (startLine === endLine) {
         return `#L${startLine}`;
     }

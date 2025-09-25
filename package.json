@@ -41,7 +41,7 @@
     "commands": [
       {
         "command": "copy-mention-path.copyMentionPath",
-        "title": "复制提及路径 (AI Agent)"
+        "title": "Copy Mention Path"
       }
     ],
     "menus": {
@@ -56,6 +56,12 @@
         {
           "command": "copy-mention-path.copyMentionPath",
           "group": "5_cutcopypaste"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "copy-mention-path.copyMentionPath",
+          "group": "2_copypath"
         }
       ]
     },
